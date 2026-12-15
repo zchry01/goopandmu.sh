@@ -1,0 +1,480 @@
+:root {
+    --navy: #14284b;
+    /* header, hero, footer, dark panels */
+    --blue: #2f5597;
+    /* secondary blue */
+    --blue-pale: #e7eef8;
+    /* page background */
+    --card: #ffffff;
+    --text: #1b2742;
+    --muted: #55627e;
+    --on-navy: #f3f6fb;
+    /* text on dark blue */
+    --on-navy-muted: #b9c7de;
+    --orange: #f08a3c;
+    /* buttons (with navy text) */
+    --orange-deep: #a54609;
+    /* orange text on light backgrounds */
+    --orange-soft: #ffb877;
+    /* orange text on dark blue */
+    --heading-font: "Fraunces", Georgia, serif;
+    --body-font: "DM Sans", system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--blue-pale);
+    color: var(--text);
+    font-family: var(--body-font);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--heading-font);
+    line-height: 1.15;
+}
+
+a {
+    color: var(--orange-deep);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+#site-header {
+    background: var(--navy);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+}
+
+.brand {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 1.3rem;
+    text-decoration: none;
+    color: var(--on-navy);
+}
+
+#site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+}
+
+#site-header nav a {
+    color: var(--on-navy-muted);
+    text-decoration: none;
+}
+
+#site-header nav a:hover {
+    color: var(--on-navy);
+}
+
+#site-header nav a[aria-current="page"] {
+    color: var(--orange-soft);
+    font-weight: 500;
+}
+
+.block {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+}
+
+.lead {
+    color: var(--muted);
+    font-size: 1.15rem;
+}
+
+.hero {
+    background: var(--navy);
+    color: var(--on-navy);
+    min-height: 55vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 2rem 1.25rem 4rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    margin: 0 0 1rem;
+}
+
+.hero p {
+    color: var(--on-navy-muted);
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.btn {
+    font: inherit;
+    font-weight: 500;
+    background: var(--orange);
+    color: var(--navy);
+    border: 0;
+    border-radius: 999px;
+    padding: .7rem 1.5rem;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #f59a54;
+}
+
+.reason {
+    font-family: var(--heading-font);
+    font-size: 1.6rem;
+    min-height: 4.5rem;
+    color: var(--navy);
+}
+
+#countdown-block {
+    background: var(--navy);
+    color: var(--on-navy);
+    border-radius: 14px;
+    margin: 1rem auto;
+    max-width: calc(44rem - 2.5rem);
+}
+
+#countdown-block h2 {
+    margin-top: 0;
+    color: var(--on-navy-muted);
+    font-size: 1.1rem;
+    font-family: var(--body-font);
+    font-weight: 500;
+}
+
+.big-number {
+    font-family: var(--heading-font);
+    font-size: clamp(1.6rem, 6vw, 2.6rem);
+    margin: 0;
+    color: var(--orange-soft);
+}
+
+.since-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.since-item {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--orange);
+}
+
+.since-item h3 {
+    margin: 0 0 .25rem;
+    font-size: 1rem;
+    color: var(--muted);
+    font-family: var(--body-font);
+    font-weight: 500;
+}
+
+.since-item p {
+    margin: 0;
+    font-family: var(--heading-font);
+    font-size: 1.7rem;
+    color: var(--navy);
+}
+
+.link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem;
+    display: grid;
+    gap: .5rem;
+}
+
+.link-list a {
+    display: block;
+    background: var(--card);
+    padding: .9rem 1.1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--navy);
+}
+
+.link-list a:hover {
+    outline: 2px solid var(--orange);
+}
+
+.stack {
+    padding-left: 1.2rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 1rem;
+}
+
+.gallery-grid figure {
+    margin: 0;
+}
+
+.gallery-grid img {
+    border-radius: 6px;
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+}
+
+.gallery-grid figcaption {
+    color: var(--muted);
+    font-size: .95rem;
+    margin-top: .35rem;
+}
+
+.tracks {
+    padding-left: 1.2rem;
+}
+
+.tracks li {
+    margin-bottom: 1.25rem;
+}
+
+.letter p {
+    font-size: 1.1rem;
+}
+
+.sign {
+    font-family: var(--heading-font);
+    font-size: 1.4rem !important;
+    margin-top: 2rem;
+    color: var(--blue);
+}
+
+.form {
+    display: grid;
+    gap: .75rem;
+}
+
+.form textarea {
+    font: inherit;
+    padding: .75rem;
+    border: 1px solid #b9c7de;
+    border-radius: 8px;
+    background: var(--card);
+}
+
+.empty {
+    color: var(--muted);
+    font-style: italic;
+}
+
+#site-footer {
+    background: var(--navy);
+    text-align: center;
+    color: var(--on-navy-muted);
+    padding: 2.5rem 1rem;
+    font-size: .9rem;
+    margin-top: 3rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--orange-deep);
+    outline-offset: 3px;
+}
+
+#site-header :focus-visible,
+#site-footer :focus-visible,
+#countdown-block :focus-visible {
+    outline-color: var(--orange-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        scroll-behavior: auto !important;
+    }
+}
+
+.tracks iframe {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+}
+
+.tracks audio {
+    width: 100%;
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.flip-card {
+    perspective: 1000px;
+}
+
+.flip-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform .6s ease;
+}
+
+.flip-card.flipped .flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* both faces share one grid cell, so the card is as tall as the taller face */
+.flip-face {
+    grid-area: 1 / 1;
+    min-height: 11rem;
+    padding: 1.5rem;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.flip-front {
+    background: var(--card);
+    color: var(--navy);
+    border: 0;
+    border-left: 4px solid var(--orange);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.flip-front h2 {
+    margin: 0 0 .4rem;
+    font-size: 1.8rem;
+}
+
+.flip-front span {
+    color: var(--muted);
+}
+
+.flip-front:hover {
+    outline: 2px solid var(--orange);
+}
+
+.flip-back {
+    background: var(--navy);
+    color: var(--on-navy);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: .9rem;
+}
+
+.flip-back p {
+    margin: 0;
+}
+
+.flip-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    color: var(--orange-soft);
+    text-decoration: underline;
+}
+
+.flip-back :focus-visible {
+    outline-color: var(--orange-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flip-inner {
+        transition: none;
+    }
+}
+
+.album {
+    margin-bottom: 2.5rem;
+}
+
+.album h2 {
+    margin: 0 0 .75rem;
+}
+
+.thumb {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.thumb:hover {
+    outline: 2px solid var(--orange);
+}
+
+#lightbox {
+    border: 0;
+    border-radius: 12px;
+    padding: 1rem;
+    background: var(--navy);
+    color: var(--on-navy);
+    width: min(95vw, 56rem);
+}
+
+#lightbox::backdrop {
+    background: rgba(10, 20, 40, .85);
+}
+
+#lightbox figure {
+    margin: 1.5rem 0 1rem;
+}
+
+#lightbox img {
+    max-width: 100%;
+    max-height: 70vh;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+#lightbox figcaption {
+    text-align: center;
+    color: var(--on-navy-muted);
+    margin-top: .75rem;
+}
+
+.lb-controls {
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+}
+
+.lb-close {
+    position: absolute;
+    top: .5rem;
+    right: .75rem;
+    background: none;
+    border: 0;
+    color: var(--on-navy);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#lightbox :focus-visible {
+    outline-color: var(--orange-soft);
+}
