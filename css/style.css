@@ -478,3 +478,14 @@ textarea:focus-visible {
 #lightbox :focus-visible {
     outline-color: var(--orange-soft);
 }
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
