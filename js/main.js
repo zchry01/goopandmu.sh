@@ -2,17 +2,21 @@ const root = document.body.dataset.root || "";
 
 /* ---------- Header + footer ---------- */
 (function buildChrome() {
-    const here = location.pathname.split("/").slice(-2).join("/");
+    // Strip ".html", "index.html" and trailing slashes so /gallery and gallery.html both match
+    const clean = s => s.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+    const current = clean(location.pathname);
+
     const header = document.getElementById("site-header");
     const brand = document.createElement("a");
-    brand.className = "brand"; brand.href = root + "index.html"; brand.textContent = "Mush & Goop";
+    brand.className = "brand"; brand.href = root + "index.html"; brand.textContent = "Goop & Mush";
     const nav = document.createElement("nav");
     nav.setAttribute("aria-label", "Main");
     PAGES.forEach(p => {
         const a = document.createElement("a");
         a.href = root + p.path; a.textContent = p.name;
-        if (here.endsWith(p.path) || (p.section && location.pathname.includes("/" + p.section)))
-            a.setAttribute("aria-current", "page");
+        const target = clean("/" + p.path);
+        const inSection = p.section && current.includes("/" + clean(p.section) + "/");
+        if (current.endsWith(target) || inSection) a.setAttribute("aria-current", "page");
         nav.append(a);
     });
     header.append(brand, nav);
@@ -96,61 +100,61 @@ const root = document.body.dataset.root || "";
 
 /* ---------- Gallery ---------- */
 (function gallery() {
-  const box = document.getElementById("gallery-grid");
-  if (!box) return;
-  if (!ALBUMS.length) { box.innerHTML = '<p class="empty">No photos yet.</p>'; return; }
+    const box = document.getElementById("gallery-grid");
+    if (!box) return;
+    if (!ALBUMS.length) { box.innerHTML = '<p class="empty">No photos yet.</p>'; return; }
 
-  const dialog = document.getElementById("lightbox");
-  const lbImg = dialog.querySelector("img");
-  const lbCap = dialog.querySelector("figcaption");
-  const prev = dialog.querySelector(".lb-prev");
-  const next = dialog.querySelector(".lb-next");
-  let album = null, index = 0;
+    const dialog = document.getElementById("lightbox");
+    const lbImg = dialog.querySelector("img");
+    const lbCap = dialog.querySelector("figcaption");
+    const prev = dialog.querySelector(".lb-prev");
+    const next = dialog.querySelector(".lb-next");
+    let album = null, index = 0;
 
-  function show() {
-    const p = album.photos[index];
-    lbImg.src = root + p.src;
-    lbImg.alt = p.caption || album.title;
-    lbCap.textContent = `${p.caption || album.title} (${index + 1} of ${album.photos.length})`;
-    const single = album.photos.length < 2;
-    prev.hidden = next.hidden = single;
-  }
-  function step(d) {
-    index = (index + d + album.photos.length) % album.photos.length;
-    show();
-  }
+    function show() {
+        const p = album.photos[index];
+        lbImg.src = root + p.src;
+        lbImg.alt = p.caption || album.title;
+        lbCap.textContent = `${p.caption || album.title} (${index + 1} of ${album.photos.length})`;
+        const single = album.photos.length < 2;
+        prev.hidden = next.hidden = single;
+    }
+    function step(d) {
+        index = (index + d + album.photos.length) % album.photos.length;
+        show();
+    }
 
-  ALBUMS.forEach(a => {
-    const sec = document.createElement("section");
-    sec.className = "album";
-    const h = document.createElement("h2");
-    h.textContent = a.title;
-    const grid = document.createElement("div");
-    grid.className = "gallery-grid";
-    a.photos.forEach((p, i) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "thumb";
-      const img = document.createElement("img");
-      img.src = root + p.src;
-      img.alt = p.caption || a.title;
-      img.loading = "lazy";
-      btn.append(img);
-      btn.addEventListener("click", () => { album = a; index = i; show(); dialog.showModal(); });
-      grid.append(btn);
+    ALBUMS.forEach(a => {
+        const sec = document.createElement("section");
+        sec.className = "album";
+        const h = document.createElement("h2");
+        h.textContent = a.title;
+        const grid = document.createElement("div");
+        grid.className = "gallery-grid";
+        a.photos.forEach((p, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "thumb";
+            const img = document.createElement("img");
+            img.src = root + p.src;
+            img.alt = p.caption || a.title;
+            img.loading = "lazy";
+            btn.append(img);
+            btn.addEventListener("click", () => { album = a; index = i; show(); dialog.showModal(); });
+            grid.append(btn);
+        });
+        sec.append(h, grid);
+        box.append(sec);
     });
-    sec.append(h, grid);
-    box.append(sec);
-  });
 
-  prev.addEventListener("click", () => step(-1));
-  next.addEventListener("click", () => step(1));
-  dialog.querySelector(".lb-close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") step(-1);
-    if (e.key === "ArrowRight") step(1);
-  });
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    dialog.querySelector(".lb-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") step(-1);
+        if (e.key === "ArrowRight") step(1);
+    });
 })();
 
 /* ---------- Music ---------- */
