@@ -8,7 +8,7 @@ const root = document.body.dataset.root || "";
 
     const header = document.getElementById("site-header");
     const brand = document.createElement("a");
-    brand.className = "brand"; brand.href = root + "index.html"; brand.textContent = "Goop & Mush";
+    brand.className = "brand"; brand.href = root + "index.html"; brand.textContent = "Mush & Goop";
     const nav = document.createElement("nav");
     nav.setAttribute("aria-label", "Main");
     PAGES.forEach(p => {
@@ -20,7 +20,7 @@ const root = document.body.dataset.root || "";
         nav.append(a);
     });
     header.append(brand, nav);
-    document.getElementById("site-footer").textContent = "TODO: footer line";
+    document.getElementById("site-footer").textContent = "Created by Kimble Industries - legal cloud software coming soon";
 })();
 
 /* ---------- Home: reasons generator (no repeats until all are used) ---------- */
