@@ -10,10 +10,11 @@ const MOODS = [
     { name: "Sad", path: "for-when/sad.html", blurb: "Everything was, is and is going to be okay, mwah" },
     { name: "Lonely", path: "for-when/lonely.html", blurb: "I'm always here for you, just a message or call away" },
     { name: "Anxious", path: "for-when/anxious.html", blurb: "Tell me all about it <3 I'm sure that I miss your voice" },
+    // TODO - add more
 ];
 
 const REASONS = [
-    // TODO
+    // TODO - 100+, minimum
 ];
 
 const SINCE = [
@@ -166,10 +167,12 @@ const ALBUMS = [
             { src: "images/winestock7.jpg", caption: "" },
         ]
     },
+    // TODO - reorganise
 ];
 
 
 const TRACKS = [
     { title: "Always, Everytime", artist: "The Wrecks", note: "I remember sitting on your so-called couch, listening to this song, looking into your eyes and knowing that this was the woman I was going to fall head over heels for.", audio: "audio/the-wrecks-always-everytime.mp3" },
     { title: "My Girl", artist: "The Temptations", note: "This song played as we sat in the Cafe Nero at Heathrow - the most recent time I held your hand. I refuse to let it be the last.", audio: "audio/the-temptations-my-girl.mp3" },
+    // TODO
 ];
