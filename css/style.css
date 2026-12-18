@@ -303,11 +303,10 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     * {
         scroll-behavior: auto !important;
+    }
 
-        .flip-inner {
-            transition: none;
-
-        }
+    .flip-inner {
+        transition: none;
     }
 }
 
