@@ -268,3 +268,33 @@ const root = document.body.dataset.root || "";
         grid.append(card);
     });
 })();
+
+(function memory() {
+    const img = document.getElementById("memory-img");
+    if (!img) return;
+    const cap = document.getElementById("memory-caption");
+    const albumEl = document.getElementById("memory-album");
+    const btn = document.getElementById("memory-btn");
+
+    const pool = [];
+    ALBUMS.forEach(a => a.photos.forEach(p => { if (p.caption) pool.push({ ...p, album: a.title }); }));
+    if (!pool.length) { document.getElementById("memory").hidden = true; return; }
+
+    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    let current = day % pool.length;
+
+    function show() {
+        const p = pool[current];
+        img.src = root + p.src;
+        img.alt = p.caption;
+        cap.textContent = p.caption;
+        albumEl.textContent = "From: " + p.album;
+    }
+    btn.addEventListener("click", () => {
+        let next;
+        do { next = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && next === current);
+        current = next;
+        show();
+    });
+    show();
+})();

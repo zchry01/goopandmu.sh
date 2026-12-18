@@ -482,3 +482,98 @@ textarea:focus-visible {
     font-weight: 500;
     min-height: 1.6em;
 }
+
+.wide {
+    max-width: 70rem;
+}
+
+#countdown-block {
+    max-width: 67.5rem;
+}
+
+.since-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+
+.since-item p {
+    font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+}
+
+.memory {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    margin: 0;
+    background: var(--card);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.memory img {
+    width: 100%;
+    height: 100%;
+    min-height: 16rem;
+    max-height: 32rem;
+    object-fit: cover;
+}
+
+.memory figcaption {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.memory-caption {
+    font-family: var(--heading-font);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    color: var(--navy);
+    margin: 0 0 .75rem;
+}
+
+.memory-album {
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+}
+
+@media (max-width: 700px) {
+    .memory {
+        grid-template-columns: 1fr;
+    }
+
+    .memory img {
+        max-height: 22rem;
+    }
+
+    .memory figcaption {
+        padding: 1.25rem;
+    }
+}
+
+.tracks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+    gap: 1rem;
+}
+
+.tracks li {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+    margin: 0;
+    border-left: 4px solid var(--orange);
+}
+
+.tracks li strong {
+    font-family: var(--heading-font);
+    font-size: 1.2rem;
+    color: var(--navy);
+}
+
+.tracks li p {
+    margin: .5rem 0 1rem;
+}
