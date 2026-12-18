@@ -81,23 +81,6 @@ const root = document.body.dataset.root || "";
     tick(); setInterval(tick, 60000);
 })();
 
-/* ---------- Home: links to other pages ---------- */
-(function homeLinks() {
-    const box = document.getElementById("home-links");
-    if (!box) return;
-    const groups = {};
-    PAGES.forEach(p => { const k = p.group || ""; (groups[k] = groups[k] || []).push(p); });
-    Object.entries(groups).forEach(([name, pages]) => {
-        if (name) { const h = document.createElement("h2"); h.textContent = name; box.append(h); }
-        const ul = document.createElement("ul"); ul.className = "link-list";
-        pages.forEach(p => {
-            const li = document.createElement("li"), a = document.createElement("a");
-            a.href = root + p.path; a.textContent = p.name; li.append(a); ul.append(li);
-        });
-        box.append(ul);
-    });
-})();
-
 /* ---------- Gallery ---------- */
 (function gallery() {
     const box = document.getElementById("gallery-grid");
