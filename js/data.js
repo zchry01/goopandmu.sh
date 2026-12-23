@@ -48,6 +48,9 @@ const REASONS = [
     "How you look at me",
     "The gifts you buy me",
     "The enjoyment you find in gifts I buy or make for you",
+    "You hold me in a way no one ever has",
+    "You encourage me to share and explore my emotions",
+    "You allow me to explore your emotions and help you with them",
 ];
 
 const SINCE = [
