@@ -1,22 +1,15 @@
 :root {
     --navy: #14284b;
-    /* header, hero, footer, dark panels */
     --blue: #2f5597;
-    /* secondary blue */
     --blue-pale: #e7eef8;
-    /* page background */
     --card: #ffffff;
     --text: #1b2742;
     --muted: #55627e;
     --on-navy: #f3f6fb;
-    /* text on dark blue */
     --on-navy-muted: #b9c7de;
     --orange: #f08a3c;
-    /* buttons (with navy text) */
     --orange-deep: #a54609;
-    /* orange text on light backgrounds */
     --orange-soft: #ffb877;
-    /* orange text on dark blue */
     --heading-font: "Fraunces", Georgia, serif;
     --body-font: "DM Sans", system-ui, sans-serif;
 }
