@@ -47,7 +47,7 @@ const REASONS = [
     "The fact you rage against injustice",
     "How you look at me",
     "The gifts you buy me",
-    "The enjoyment you find in gifts I buy/make for you",
+    "The enjoyment you find in gifts I buy or make for you",
     "",
     "",
     "",

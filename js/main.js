@@ -1,8 +1,6 @@
 const root = document.body.dataset.root || "";
 
-/* ---------- Header + footer ---------- */
 (function buildChrome() {
-    // Strip ".html", "index.html" and trailing slashes so /gallery and gallery.html both match
     const clean = s => s.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
     const current = clean(location.pathname);
 
@@ -23,7 +21,6 @@ const root = document.body.dataset.root || "";
     document.getElementById("site-footer").textContent = "Created by Kimble Industries - legal cloud software coming soon";
 })();
 
-/* ---------- Home: reasons generator (no repeats until all are used) ---------- */
 (function reasons() {
     const btn = document.getElementById("reason-btn");
     if (!btn) return;
@@ -35,7 +32,6 @@ const root = document.body.dataset.root || "";
     });
 })();
 
-/* ---------- Home: countdown ---------- */
 (function countdown() {
     const el = document.querySelector("[data-countdown]");
     if (!el) return;
@@ -51,7 +47,6 @@ const root = document.body.dataset.root || "";
     tick(); setInterval(tick, 1000);
 })();
 
-/* ---------- Home: time since ---------- */
 (function since() {
     const grid = document.getElementById("since-grid");
     if (!grid) return;
@@ -81,7 +76,6 @@ const root = document.body.dataset.root || "";
     tick(); setInterval(tick, 60000);
 })();
 
-/* ---------- Gallery ---------- */
 (function gallery() {
     const box = document.getElementById("gallery-grid");
     if (!box) return;
@@ -140,7 +134,6 @@ const root = document.body.dataset.root || "";
     });
 })();
 
-/* ---------- Music ---------- */
 (function music() {
     const list = document.getElementById("track-list");
     if (!list) return;
@@ -157,14 +150,14 @@ const root = document.body.dataset.root || "";
         if (t.soundcloud) {
             const params = new URLSearchParams({
                 url: t.soundcloud,
-                color: "#f08a3c",        // play button / waveform colour
+                color: "#f08a3c",        
                 auto_play: "false",
                 hide_related: "true",
                 show_comments: "false",
                 show_user: "true",
                 show_reposts: "false",
                 show_teaser: "false",
-                visual: "false"          // "false" = compact player, "true" = big artwork
+                visual: "false"          
             });
             const frame = document.createElement("iframe");
             frame.src = "https://w.soundcloud.com/player/?" + params;
@@ -183,7 +176,6 @@ const root = document.body.dataset.root || "";
     });
 })();
 
-/* ---------- Contact form: send without leaving the page ---------- */
 (function contactForm() {
     const form = document.getElementById("contact-form");
     if (!form) return;
@@ -191,7 +183,7 @@ const root = document.body.dataset.root || "";
     const button = form.querySelector("button[type=submit]");
 
     form.addEventListener("submit", async (e) => {
-        e.preventDefault();                    // stops the redirect
+        e.preventDefault();                    
         status.textContent = "";
         button.disabled = true;
         button.textContent = "Sending...";
@@ -217,7 +209,6 @@ const root = document.body.dataset.root || "";
     });
 })();
 
-/* ---------- For when you're...: flip cards ---------- */
 (function moodCards() {
     const grid = document.getElementById("mood-grid");
     if (!grid) return;
@@ -238,7 +229,6 @@ const root = document.body.dataset.root || "";
         hint.textContent = "Tap to flip";
         front.append(h, hint);
 
-        // Back: a short line + link to the page
         const back = document.createElement("div");
         back.className = "flip-face flip-back";
         const p = document.createElement("p");
@@ -255,7 +245,7 @@ const root = document.body.dataset.root || "";
 
         function setFlipped(flipped, moveFocus) {
             card.classList.toggle("flipped", flipped);
-            front.inert = flipped;      // hidden side can't be tabbed to
+            front.inert = flipped; 
             back.inert = !flipped;
             if (moveFocus) (flipped ? go : front).focus();
         }
