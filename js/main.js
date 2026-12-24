@@ -1,23 +1,38 @@
 const root = document.body.dataset.root || "";
 
+function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+}
+
+function shuffled(list) {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
 (function buildChrome() {
     const clean = s => s.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
     const current = clean(location.pathname);
 
-    const header = document.getElementById("site-header");
-    const brand = document.createElement("a");
-    brand.className = "brand"; brand.href = root + "index.html"; brand.textContent = "Mush & Goop";
-    const nav = document.createElement("nav");
+    const nav = el("nav");
     nav.setAttribute("aria-label", "Main");
     PAGES.forEach(p => {
-        const a = document.createElement("a");
-        a.href = root + p.path; a.textContent = p.name;
-        const target = clean("/" + p.path);
+        const a = el("a", "", p.name);
+        a.href = root + p.path;
         const inSection = p.section && current.includes("/" + clean(p.section) + "/");
-        if (current.endsWith(target) || inSection) a.setAttribute("aria-current", "page");
+        if (current.endsWith(clean("/" + p.path)) || inSection) a.setAttribute("aria-current", "page");
         nav.append(a);
     });
-    header.append(brand, nav);
+
+    const brand = el("a", "brand", "Mush & Goop");
+    brand.href = root + "index.html";
+    document.getElementById("site-header").append(brand, nav);
     document.getElementById("site-footer").textContent = "Created by Kimble Industries - legal cloud software coming soon";
 })();
 
@@ -25,38 +40,51 @@ const root = document.body.dataset.root || "";
     const btn = document.getElementById("reason-btn");
     if (!btn) return;
     const out = document.getElementById("reason-text");
-    let bag = [];
+    let bag = [], last = null;
+
     btn.addEventListener("click", () => {
-        if (bag.length === 0) bag = [...REASONS].sort(() => Math.random() - 0.5);
-        out.textContent = bag.pop();
+        if (!REASONS.length) return;
+        if (bag.length === 0) {
+            bag = shuffled(REASONS);
+            if (bag.length > 1 && bag[bag.length - 1] === last) {
+                [bag[0], bag[bag.length - 1]] = [bag[bag.length - 1], bag[0]];
+            }
+        }
+        last = bag.pop();
+        out.textContent = last;
     });
 })();
 
 (function countdown() {
-    const el = document.querySelector("[data-countdown]");
-    if (!el) return;
-    const target = new Date(el.dataset.countdown);
+    const display = document.querySelector("[data-countdown]");
+    if (!display) return;
+    const target = new Date(display.dataset.countdown);
+
     function tick() {
         const ms = target - new Date();
-        if (ms <= 0) { el.textContent = "It's here!"; return; }
+        if (ms <= 0) { display.textContent = "It's here!"; return; }
         const s = Math.floor(ms / 1000);
-        const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
-            m = Math.floor(s % 3600 / 60), sec = s % 60;
-        el.textContent = `${d} days, ${h} hours, ${m} minutes, ${sec} seconds`;
+        const d = Math.floor(s / 86400);
+        const h = Math.floor(s % 86400 / 3600);
+        const m = Math.floor(s % 3600 / 60);
+        display.textContent = `${d} days, ${h} hours, ${m} minutes, ${s % 60} seconds`;
     }
-    tick(); setInterval(tick, 1000);
+    tick();
+    setInterval(tick, 1000);
 })();
 
 (function since() {
     const grid = document.getElementById("since-grid");
     if (!grid) return;
+
     const items = SINCE.map(s => {
-        const wrap = document.createElement("div"); wrap.className = "since-item";
-        const h = document.createElement("h3"); h.textContent = s.label;
-        const p = document.createElement("p");
-        wrap.append(h, p); grid.append(wrap);
+        const p = el("p");
+        const wrap = el("div", "since-item");
+        wrap.append(el("h3", "", s.label), p);
+        grid.append(wrap);
         return { start: new Date(s.date + "T00:00:00"), p };
     });
+
     function ymd(start, end) {
         let y = end.getFullYear() - start.getFullYear();
         let m = end.getMonth() - start.getMonth();
@@ -65,6 +93,7 @@ const root = document.body.dataset.root || "";
         if (m < 0) { y--; m += 12; }
         return { y, m, d };
     }
+
     function tick() {
         const now = new Date();
         items.forEach(({ start, p }) => {
@@ -73,17 +102,84 @@ const root = document.body.dataset.root || "";
             p.textContent = `${y}y ${m}m ${d}d (${total.toLocaleString()} days)`;
         });
     }
-    tick(); setInterval(tick, 60000);
+    tick();
+    setInterval(tick, 60000);
+})();
+
+(function memory() {
+    const img = document.getElementById("memory-img");
+    if (!img) return;
+    const caption = document.getElementById("memory-caption");
+    const albumName = document.getElementById("memory-album");
+    const btn = document.getElementById("memory-btn");
+
+    const pool = [];
+    ALBUMS.forEach(a => a.photos.forEach(p => { if (p.caption) pool.push({ ...p, album: a.title }); }));
+    if (!pool.length) { document.getElementById("memory").hidden = true; return; }
+
+    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+    let current = day % pool.length;
+
+    function show() {
+        const p = pool[current];
+        img.src = root + p.src;
+        img.alt = p.caption;
+        caption.textContent = p.caption;
+        albumName.textContent = "From: " + p.album;
+    }
+
+    btn.addEventListener("click", () => {
+        let next;
+        do { next = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && next === current);
+        current = next;
+        show();
+    });
+    show();
+})();
+
+(function moodCards() {
+    const grid = document.getElementById("mood-grid");
+    if (!grid) return;
+
+    MOODS.forEach(m => {
+        const front = el("button", "flip-face flip-front");
+        front.type = "button";
+        front.append(el("h2", "", m.name), el("span", "", "Tap to flip"));
+
+        const go = el("a", "btn", "Open");
+        go.href = root + m.path;
+        const close = el("button", "flip-link", "Flip back");
+        close.type = "button";
+        const back = el("div", "flip-face flip-back");
+        back.append(el("p", "", m.blurb || ""), go, close);
+
+        const inner = el("div", "flip-inner");
+        inner.append(front, back);
+        const card = el("div", "flip-card");
+        card.append(inner);
+
+        function setFlipped(flipped, moveFocus) {
+            card.classList.toggle("flipped", flipped);
+            front.inert = flipped;
+            back.inert = !flipped;
+            if (moveFocus) (flipped ? go : front).focus();
+        }
+        setFlipped(false, false);
+        front.addEventListener("click", () => setFlipped(true, true));
+        close.addEventListener("click", () => setFlipped(false, true));
+
+        grid.append(card);
+    });
 })();
 
 (function gallery() {
     const box = document.getElementById("gallery-grid");
     if (!box) return;
-    if (!ALBUMS.length) { box.innerHTML = '<p class="empty">No photos yet.</p>'; return; }
+    if (!ALBUMS.length) { box.append(el("p", "empty", "No photos yet.")); return; }
 
     const dialog = document.getElementById("lightbox");
     const lbImg = dialog.querySelector("img");
-    const lbCap = dialog.querySelector("figcaption");
+    const lbCaption = dialog.querySelector("figcaption");
     const prev = dialog.querySelector(".lb-prev");
     const next = dialog.querySelector(".lb-next");
     let album = null, index = 0;
@@ -92,36 +188,31 @@ const root = document.body.dataset.root || "";
         const p = album.photos[index];
         lbImg.src = root + p.src;
         lbImg.alt = p.caption || album.title;
-        lbCap.textContent = `${p.caption || album.title} (${index + 1} of ${album.photos.length})`;
-        const single = album.photos.length < 2;
-        prev.hidden = next.hidden = single;
+        lbCaption.textContent = `${p.caption || album.title} (${index + 1} of ${album.photos.length})`;
+        prev.hidden = next.hidden = album.photos.length < 2;
     }
-    function step(d) {
-        index = (index + d + album.photos.length) % album.photos.length;
+
+    function step(delta) {
+        index = (index + delta + album.photos.length) % album.photos.length;
         show();
     }
 
     ALBUMS.forEach(a => {
-        const sec = document.createElement("section");
-        sec.className = "album";
-        const h = document.createElement("h2");
-        h.textContent = a.title;
-        const grid = document.createElement("div");
-        grid.className = "gallery-grid";
+        const grid = el("div", "gallery-grid");
         a.photos.forEach((p, i) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "thumb";
-            const img = document.createElement("img");
+            const img = el("img");
             img.src = root + p.src;
             img.alt = p.caption || a.title;
             img.loading = "lazy";
-            btn.append(img);
-            btn.addEventListener("click", () => { album = a; index = i; show(); dialog.showModal(); });
-            grid.append(btn);
+            const thumb = el("button", "thumb");
+            thumb.type = "button";
+            thumb.append(img);
+            thumb.addEventListener("click", () => { album = a; index = i; show(); dialog.showModal(); });
+            grid.append(thumb);
         });
-        sec.append(h, grid);
-        box.append(sec);
+        const section = el("section", "album");
+        section.append(el("h2", "", a.title), grid);
+        box.append(section);
     });
 
     prev.addEventListener("click", () => step(-1));
@@ -137,38 +228,15 @@ const root = document.body.dataset.root || "";
 (function music() {
     const list = document.getElementById("track-list");
     if (!list) return;
-    if (!TRACKS.length) { list.innerHTML = '<li class="empty">No songs yet.</li>'; return; }
+    if (!TRACKS.length) { list.append(el("li", "empty", "No songs yet.")); return; }
 
     TRACKS.forEach(t => {
-        const li = document.createElement("li");
-        const b = document.createElement("strong");
-        b.textContent = `${t.title} by ${t.artist}`;
-        const n = document.createElement("p");
-        n.textContent = t.note || "";
-        li.append(b, n);
-
-        if (t.soundcloud) {
-            const params = new URLSearchParams({
-                url: t.soundcloud,
-                color: "#f08a3c",        
-                auto_play: "false",
-                hide_related: "true",
-                show_comments: "false",
-                show_user: "true",
-                show_reposts: "false",
-                show_teaser: "false",
-                visual: "false"          
-            });
-            const frame = document.createElement("iframe");
-            frame.src = "https://w.soundcloud.com/player/?" + params;
-            frame.title = `${t.title} by ${t.artist}`;
-            frame.height = "166";
-            frame.loading = "lazy";
-            li.append(frame);
-        } else if (t.audio) {
-            const audio = document.createElement("audio");
+        const li = el("li");
+        li.append(el("strong", "", `${t.title} by ${t.artist}`), el("p", "", t.note || ""));
+        if (t.audio) {
+            const audio = el("audio");
             audio.controls = true;
-            audio.preload = "none";
+            audio.preload = "metadata";
             audio.src = root + t.audio;
             li.append(audio);
         }
@@ -182,8 +250,8 @@ const root = document.body.dataset.root || "";
     const status = document.getElementById("form-status");
     const button = form.querySelector("button[type=submit]");
 
-    form.addEventListener("submit", async (e) => {
-        e.preventDefault();                    
+    form.addEventListener("submit", async e => {
+        e.preventDefault();
         status.textContent = "";
         button.disabled = true;
         button.textContent = "Sending...";
@@ -209,82 +277,68 @@ const root = document.body.dataset.root || "";
     });
 })();
 
-(function moodCards() {
-    const grid = document.getElementById("mood-grid");
-    if (!grid) return;
+(function players() {
+    const audios = document.querySelectorAll("audio[controls]");
+    if (!audios.length) return;
 
-    MOODS.forEach(m => {
-        const card = document.createElement("div");
-        card.className = "flip-card";
-        const inner = document.createElement("div");
-        inner.className = "flip-inner";
+    const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+    const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
 
-        // Front: the feeling
-        const front = document.createElement("button");
-        front.type = "button";
-        front.className = "flip-face flip-front";
-        const h = document.createElement("h2");
-        h.textContent = m.name;
-        const hint = document.createElement("span");
-        hint.textContent = "Tap to flip";
-        front.append(h, hint);
+    audios.forEach(audio => {
+        audio.removeAttribute("controls");
+        audio.preload = "metadata";
 
-        const back = document.createElement("div");
-        back.className = "flip-face flip-back";
-        const p = document.createElement("p");
-        p.textContent = m.blurb || "";
-        const go = document.createElement("a");
-        go.className = "btn";
-        go.href = root + m.path;
-        go.textContent = "Open";
-        const close = document.createElement("button");
-        close.type = "button";
-        close.className = "flip-link";
-        close.textContent = "Flip back";
-        back.append(p, go, close);
+        const btn = el("button", "player-btn");
+        btn.type = "button";
+        const cur = el("span", "player-time", "0:00");
+        const dur = el("span", "player-time", "0:00");
+        const seek = el("input", "player-seek");
+        seek.type = "range";
+        seek.min = 0; seek.max = 0; seek.step = "any"; seek.value = 0;
+        seek.setAttribute("aria-label", "Seek");
 
-        function setFlipped(flipped, moveFocus) {
-            card.classList.toggle("flipped", flipped);
-            front.inert = flipped; 
-            back.inert = !flipped;
-            if (moveFocus) (flipped ? go : front).focus();
+        const wrap = el("div", "player");
+        wrap.append(btn, cur, seek, dur);
+        audio.after(wrap);
+
+        function setButton(playing) {
+            btn.innerHTML = playing ? PAUSE : PLAY;
+            btn.setAttribute("aria-label", playing ? "Pause" : "Play");
         }
-        setFlipped(false, false);
-        front.addEventListener("click", () => setFlipped(true, true));
-        close.addEventListener("click", () => setFlipped(false, true));
 
-        inner.append(front, back);
-        card.append(inner);
-        grid.append(card);
+        function paint() {
+            const d = audio.duration, t = audio.currentTime;
+            seek.value = t;
+            seek.style.setProperty("--pct", (isFinite(d) && d > 0 ? (t / d) * 100 : 0) + "%");
+            cur.textContent = fmt(t);
+            seek.setAttribute("aria-valuetext", fmt(t) + " of " + fmt(d));
+        }
+
+        function setDuration() {
+            if (!isFinite(audio.duration)) return;
+            seek.max = audio.duration;
+            dur.textContent = fmt(audio.duration);
+            paint();
+        }
+
+        btn.addEventListener("click", () => { audio.paused ? audio.play() : audio.pause(); });
+        audio.addEventListener("play", () => {
+            document.querySelectorAll("audio").forEach(a => { if (a !== audio) a.pause(); });
+            setButton(true);
+        });
+        audio.addEventListener("pause", () => setButton(false));
+        audio.addEventListener("ended", () => setButton(false));
+        audio.addEventListener("timeupdate", paint);
+        audio.addEventListener("loadedmetadata", setDuration);
+        audio.addEventListener("durationchange", setDuration);
+        seek.addEventListener("input", () => {
+            audio.currentTime = parseFloat(seek.value);
+            paint();
+        });
+
+        setButton(false);
+        if (audio.readyState >= 1) setDuration();
+        paint();
     });
-})();
-
-(function memory() {
-    const img = document.getElementById("memory-img");
-    if (!img) return;
-    const cap = document.getElementById("memory-caption");
-    const albumEl = document.getElementById("memory-album");
-    const btn = document.getElementById("memory-btn");
-
-    const pool = [];
-    ALBUMS.forEach(a => a.photos.forEach(p => { if (p.caption) pool.push({ ...p, album: a.title }); }));
-    if (!pool.length) { document.getElementById("memory").hidden = true; return; }
-
-    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-    let current = day % pool.length;
-
-    function show() {
-        const p = pool[current];
-        img.src = root + p.src;
-        img.alt = p.caption;
-        cap.textContent = p.caption;
-        albumEl.textContent = "From: " + p.album;
-    }
-    btn.addEventListener("click", () => {
-        let next;
-        do { next = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && next === current);
-        current = next;
-        show();
-    });
-    show();
 })();
