@@ -62,12 +62,12 @@ const SINCE = [
     { label: "The day you went back to Singapore :(", date: "2026-07-31" }
 ];
 
-const ALBUMS = [ // TODO - captions
+const ALBUMS = [
     {
         title: "Moments",
         photos: [
             { src: "images/bath_date.jpg", caption: "On our way to the Bath Christmas Market! I miss travelling with you, even just nationally <3" },
-            { src: "images/bus.jpg", caption: "On the bus to Portishead - my family and my dog misses you :(" },
+            { src: "images/bus.jpg", caption: "On the bus to Portishead - Teddy and my family miss you :(" },
             { src: "images/halloween.jpg", caption: "I can't wait for the many Halloweens to come 🎃" },
             { src: "images/isembard.webp", caption: "Isembard getting a bit close, I never knew he was a cuck" },
             { src: "images/library_date.jpg", caption: "Library date, following on from San Carlo. Here's to replacing nasty memories together" },
@@ -75,7 +75,7 @@ const ALBUMS = [ // TODO - captions
             { src: "images/my_birthday.jpg", caption: "The happiest birthday I have ever had, thanks to my mush" },
             { src: "images/nice_photo1.jpg", caption: "The first photo of myself that I truly loved" },
             { src: "images/oh_no_my_hairline.jpg", caption: "Flattering angle... I suppose it's payback for my inability to take photos :D" },
-            { src: "images/post_argument.jpg", caption: "I would rather solve 100 fights with you, than start over with anyone else" },
+            { src: "images/post_argument.jpg", caption: "I would rather solve an unlimited number of fights with you, than start over with anyone else" },
             { src: "images/superbuff.jpg", caption: "We 'uge!!! Can tell we'd been hitting the gym" },
             { src: "images/phead_xmas_lights.jpg", caption: "My first 'multi'-date, so to speak. We got to hang out with my loser friends and their partners" },
             { src: "images/wimdy.jpg", caption: "Pre-hairline exposal" },
@@ -206,7 +206,6 @@ const ALBUMS = [ // TODO - captions
             { src: "images/winestock7.jpg", caption: "Thank you to the plastered woman who took this photo" },
         ]
     },
-    // TODO - reorganise
 ];
 
 
