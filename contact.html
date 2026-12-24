@@ -21,8 +21,30 @@
             <h1>Leave a message</h1>
             <p class="lead">This message will always reach Goop - via his emails.</p>
             <form id="contact-form" class="form" action="https://formspree.io/f/xpprwdld" method="POST">
-                <label for="msg">Your message</label>
-                <textarea id="msg" name="message" rows="6" required></textarea>
+                <input type="hidden" name="_subject" value="A new message from Mush 💌">
+
+                <fieldset class="moods">
+                    <legend>How are you feeling? <span>(optional)</span></legend>
+                    <label class="mood-chip"><input type="radio" name="mood" value="Happy"><span>😊 Happy</span></label>
+                    <label class="mood-chip"><input type="radio" name="mood" value="Missing you"><span>🥺 Missing you</span></label>
+                    <label class="mood-chip"><input type="radio" name="mood" value="Tired"><span>😴 Tired</span></label>
+                    <label class="mood-chip"><input type="radio" name="mood" value="Stressed"><span>😖 Stressed</span></label>
+                    <label class="mood-chip"><input type="radio" name="mood" value="Sad"><span>😢 Sad</span></label>
+                </fieldset>
+
+                <div class="compose">
+                    <label for="msg" class="sr-only">Your message</label>
+                    <textarea id="msg" name="message" rows="7" maxlength="1500" placeholder="Tell me anything..." required></textarea>
+                    <div class="compose-bar">
+                        <button type="button" id="emoji-toggle" class="emoji-toggle" aria-expanded="false" aria-controls="emoji-panel">😊 Emoji</button>
+                        <span id="msg-count" class="count"></span>
+                    </div>
+                    <div id="emoji-panel" class="emoji-panel" hidden>
+                        <div id="emoji-tabs" class="emoji-tabs"></div>
+                        <div id="emoji-grid" class="emoji-grid"></div>
+                    </div>
+                </div>
+
                 <button class="btn" type="submit">Send</button>
                 <p id="form-status" role="status" aria-live="polite"></p>
             </form>

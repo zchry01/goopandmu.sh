@@ -249,9 +249,89 @@ function shuffled(list) {
     if (!form) return;
     const status = document.getElementById("form-status");
     const button = form.querySelector("button[type=submit]");
+    const box = document.getElementById("msg");
+    const count = document.getElementById("msg-count");
+    const toggle = document.getElementById("emoji-toggle");
+    const panel = document.getElementById("emoji-panel");
+    const tabs = document.getElementById("emoji-tabs");
+    const grid = document.getElementById("emoji-grid");
+    const moods = [...form.querySelectorAll("input[name=mood]")];
+
+    const EMOJI = [
+        { name: "Love", icon: "❤️", items: ["❤️", "🥰", "😍", "😘", "💕", "💖", "💗", "💞", "💌", "😚", "🫶", "🤍", "🩵", "🧡", "🥹", "😳"] },
+        { name: "Faces", icon: "😊", items: ["😊", "😂", "🤣", "😭", "😅", "😴", "🙃", "😜", "🤪", "😎", "🥺", "😤", "🤔", "😖", "😢", "🥳"] },
+        { name: "Cute", icon: "🍄", items: ["🍄", "🐶", "🐱", "🐻", "🐰", "🦊", "🐼", "🐸", "🐧", "🦆", "🌸", "🌙", "⭐", "🔥", "🌈", "☁️", "🐑"] }
+    ];
+
+    function updateCount() {
+        count.textContent = `${box.value.length} / ${box.maxLength}`;
+    }
+    box.addEventListener("input", updateCount);
+    updateCount();
+
+    function insert(text) {
+        const start = box.selectionStart, end = box.selectionEnd;
+        if (box.value.length - (end - start) + text.length > box.maxLength) return;
+        box.setRangeText(text, start, end, "end");
+        box.dispatchEvent(new Event("input"));
+        box.focus();
+    }
+
+    function showCategory(index) {
+        [...tabs.children].forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === index)));
+        grid.replaceChildren(...EMOJI[index].items.map(ch => {
+            const b = el("button", "emoji-btn", ch);
+            b.type = "button";
+            b.addEventListener("click", () => insert(ch));
+            return b;
+        }));
+    }
+
+    EMOJI.forEach((cat, i) => {
+        const tab = el("button", "emoji-tab", cat.icon);
+        tab.type = "button";
+        tab.setAttribute("aria-label", cat.name);
+        tab.addEventListener("click", () => showCategory(i));
+        tabs.append(tab);
+    });
+    showCategory(0);
+
+    function setPanel(open, returnFocus) {
+        panel.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        if (!open && returnFocus) toggle.focus();
+    }
+    toggle.addEventListener("click", () => setPanel(panel.hidden));
+    document.addEventListener("click", e => {
+        if (!panel.hidden && !panel.contains(e.target) && !toggle.contains(e.target)) setPanel(false);
+    });
+    form.addEventListener("keydown", e => {
+        if (e.key === "Escape" && !panel.hidden) setPanel(false, true);
+    });
+
+    moods.forEach(radio => {
+        radio.addEventListener("click", () => {
+            if (radio.dataset.on === "1") {
+                radio.checked = false;
+                radio.dataset.on = "";
+            } else {
+                moods.forEach(r => { r.dataset.on = ""; });
+                radio.dataset.on = "1";
+            }
+        });
+    });
+    form.addEventListener("reset", () => {
+        moods.forEach(r => { r.dataset.on = ""; });
+        setTimeout(updateCount, 0);
+    });
 
     form.addEventListener("submit", async e => {
         e.preventDefault();
+        if (!box.value.trim()) {
+            status.textContent = "Write something first.";
+            box.focus();
+            return;
+        }
         status.textContent = "";
         button.disabled = true;
         button.textContent = "Sending...";
@@ -264,6 +344,7 @@ function shuffled(list) {
             });
             if (res.ok) {
                 form.reset();
+                setPanel(false);
                 status.textContent = "Sent!";
             } else {
                 status.textContent = "Something went wrong. Please try again.";
