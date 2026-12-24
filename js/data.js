@@ -10,9 +10,9 @@ const MOODS = [
     { name: "Melon collie", path: "for-when/sad.html", blurb: "Everything was, is and is going to be okay, mwah" },
     { name: "Lonely", path: "for-when/lonely.html", blurb: "I'm always here for you, just a message or call away" },
     { name: "Anxious", path: "for-when/anxious.html", blurb: "Tell me all about it <3 I'm sure that I miss your voice" },
-    { name: "Insecure", path: "for-when/despairing.html", blurb: "TODO" },
-    { name: "Scared", path: "for-when/scared.html", blurb: "TODO" },
-    { name: "Sleepless", path: "for-when/sleepless.html", blurb: "TODO" },
+    { name: "Insecure", path: "for-when/insecure.html", blurb: "You're the prettiest lady I have EVER seen, don't forget" },
+    { name: "Scared", path: "for-when/scared.html", blurb: "You're safe, baby, I'm sure of it" },
+    { name: "Sleepless", path: "for-when/sleepless.html", blurb: "Make sure to count a field of sheep" },
 ];
 
 const REASONS = [
